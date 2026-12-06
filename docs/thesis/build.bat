@@ -9,7 +9,7 @@ if not exist .venv\Scripts\python.exe (
 .venv\Scripts\python.exe build.py || goto :fail
 .venv\Scripts\python.exe render.py %* || goto :fail
 echo.
-echo Done: %~dp0ALT_STORES_VKR.docx and ALT_STORES_VKR.pdf
+echo Done: ALT_STORES_VKR.docx and .pdf are in the top-level documents folder (Referat).
 pause
 exit /b 0
 :fail

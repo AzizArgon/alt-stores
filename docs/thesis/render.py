@@ -7,8 +7,9 @@ import win32com.client
 
 HERE = Path(__file__).resolve().parent
 NAME = "Предзащита" if "--predef" in sys.argv else "ALT_STORES_VKR"  # --predef: the pre-defense copy
-DOCX = HERE / f"{NAME}.docx"
-PDF = HERE / f"{NAME}.pdf"
+DOCS = HERE.parents[1] / "документы" / "Реферат"
+DOCX = DOCS / f"{NAME}.docx"
+PDF = DOCS / f"{NAME}.pdf"
 
 
 def word_update():

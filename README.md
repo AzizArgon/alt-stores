@@ -4,7 +4,7 @@
 
 > Дипломный проект «Разработка информационной системы мониторинга и стандартизации рынка компьютерной техники», 2026. Версия **v1.0**.
 >
-> **Сайт: https://pcmarket.khudoberdi.uz** (демо-магазины и реальный магазин Age Computers) · **Материалы диплома: [docs/diploma_index.md](docs/diploma_index.md)**
+> **Сайт: https://pcmarket.khudoberdi.uz** (демо-магазины и реальный магазин Age Computers) · **Готовые реферат и презентация: [документы/](документы/)** · **Материалы диплома: [docs/diploma_index.md](docs/diploma_index.md)**
 
 ![Главная страница](docs/screenshots/final/01_home.jpg)
 

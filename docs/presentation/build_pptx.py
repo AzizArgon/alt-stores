@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SHOTS = ROOT / "docs" / "screenshots" / "final"
 DIAGRAMS = ROOT / "docs" / "diagrams"
-OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else HERE / "ALT_STORES_defense.pptx"
+OUT = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else HERE.parents[1] / "документы" / "Презентация" / "ALT_STORES_defense.pptx"
 CACHE = Path(tempfile.mkdtemp(prefix="alt_deck_"))
 
 # Brand tokens: frontend/src/index.css (@theme) and components/Logo.jsx

@@ -17,9 +17,10 @@ from docx.shared import Cm, Pt
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent  # repository root: image paths are relative to it
-OUT = HERE / "ALT_STORES_VKR.docx"
+DOCS = HERE.parents[1] / "документы" / "Реферат"  # finished files live here, apart from the sources
+OUT = DOCS / "ALT_STORES_VKR.docx"
 PREDEF = "--predef"  # build.py --predef -> Предзащита.docx (up to the end of chapter I, no list of sources)
-PREDEF_OUT = HERE / "Предзащита.docx"
+PREDEF_OUT = DOCS / "Предзащита.docx"
 PREDEF_PARTS = {"00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md"}
 PARTS = ["00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md", "20_ch2.md",
          "30_ch3.md", "40_ch4.md", "90_conclusion.md", "95_sources_head.md", "99_appendix.md"]
