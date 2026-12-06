@@ -18,6 +18,9 @@ from docx.shared import Cm, Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent  # repository root: image paths are relative to it
 OUT = HERE / "ALT_STORES_VKR.docx"
+PREDEF = "--predef"  # build.py --predef -> Предзащита.docx (up to the end of chapter I)
+PREDEF_OUT = HERE / "Предзащита.docx"
+PREDEF_PARTS = {"00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md", "95_sources_head.md"}
 PARTS = ["00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md", "20_ch2.md",
          "30_ch3.md", "40_ch4.md", "90_conclusion.md", "95_sources_head.md", "99_appendix.md"]
 FONT = "Times New Roman"
@@ -569,21 +572,26 @@ def render_part(doc, name, text, ctx, groups, data):
 def main():
     groups, order, data = load_sources()
     texts = [(n, (HERE / n).read_text(encoding="utf-8")) for n in PARTS if (HERE / n).exists()]
-    labels = scan_labels(texts)
+    labels = scan_labels(texts)  # always the whole work: the annotation keeps the full counts
+    out = OUT
+    if PREDEF in sys.argv:  # pre-defense copy: everything up to the end of chapter I + the list of sources
+        texts = [t for t in texts if t[0] in PREDEF_PARTS]
+        out = PREDEF_OUT
     doc = Document()
     setup(doc)
     for n, text in texts:
         ctx = Ctx(labels, data, n)
         render_part(doc, n, text, ctx, groups, data)
-    doc.save(OUT)
+    doc.save(out)
     uncited = [k for k in order if not data[k]["where"]]
-    write_check(order, data)
+    if out == OUT:
+        write_check(order, data)
     for e in errors:
         print("ERROR:", e)
     print(f"sources: {len(order)}, uncited: {len(uncited)} {uncited[:10]}")
     print(f"figures: {sum(1 for k in labels if k.startswith('fig:'))}, "
           f"tables: {sum(1 for k in labels if k.startswith('tab:'))}")
-    print("saved", OUT)
+    print("saved", out)
     return 1 if errors else 0
 
 

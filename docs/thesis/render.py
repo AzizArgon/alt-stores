@@ -6,8 +6,9 @@ from pathlib import Path
 import win32com.client
 
 HERE = Path(__file__).resolve().parent
-DOCX = HERE / "ALT_STORES_VKR.docx"
-PDF = HERE / "ALT_STORES_VKR.pdf"
+NAME = "Предзащита" if "--predef" in sys.argv else "ALT_STORES_VKR"  # --predef: the pre-defense copy
+DOCX = HERE / f"{NAME}.docx"
+PDF = HERE / f"{NAME}.pdf"
 
 
 def word_update():
