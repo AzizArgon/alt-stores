@@ -18,9 +18,9 @@ from docx.shared import Cm, Pt
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent  # repository root: image paths are relative to it
 OUT = HERE / "ALT_STORES_VKR.docx"
-PREDEF = "--predef"  # build.py --predef -> Предзащита.docx (up to the end of chapter I)
+PREDEF = "--predef"  # build.py --predef -> Предзащита.docx (up to the end of chapter I, no list of sources)
 PREDEF_OUT = HERE / "Предзащита.docx"
-PREDEF_PARTS = {"00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md", "95_sources_head.md"}
+PREDEF_PARTS = {"00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md"}
 PARTS = ["00_title.md", "00_annotation.md", "01_intro.md", "10_ch1.md", "20_ch2.md",
          "30_ch3.md", "40_ch4.md", "90_conclusion.md", "95_sources_head.md", "99_appendix.md"]
 FONT = "Times New Roman"
@@ -574,7 +574,7 @@ def main():
     texts = [(n, (HERE / n).read_text(encoding="utf-8")) for n in PARTS if (HERE / n).exists()]
     labels = scan_labels(texts)  # always the whole work: the annotation keeps the full counts
     out = OUT
-    if PREDEF in sys.argv:  # pre-defense copy: everything up to the end of chapter I + the list of sources
+    if PREDEF in sys.argv:  # pre-defense copy: everything up to the end of chapter I
         texts = [t for t in texts if t[0] in PREDEF_PARTS]
         out = PREDEF_OUT
     doc = Document()
