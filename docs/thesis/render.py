@@ -1,15 +1,22 @@
 """Open the built docx in Microsoft Word: update the table of contents and fields, save,
-export PDF and (with --png) render every page to pages/NNN.png for a visual check."""
+export PDF and (with --png) render every page to pages/NNN.png for a visual check.
+
+--predef: make the pre-defense copy from the finished full thesis: the same title, annotation
+and full table of contents (frozen as text, with the full work's page numbers), the body cut
+right before chapter II. Run it after the full build."""
 import sys
 from pathlib import Path
 
 import win32com.client
 
 HERE = Path(__file__).resolve().parent
-NAME = "Предзащита" if "--predef" in sys.argv else "ALT_STORES_VKR"  # --predef: the pre-defense copy
 DOCS = HERE.parents[1] / "документы" / "Реферат"
+FULL = DOCS / "ALT_STORES_VKR.docx"
+PREDEF = "--predef" in sys.argv
+NAME = "Предзащита" if PREDEF else "ALT_STORES_VKR"
 DOCX = DOCS / f"{NAME}.docx"
 PDF = DOCS / f"{NAME}.pdf"
+CUT_AT = "ГЛАВА II."  # the pre-defense copy ends right before this heading
 
 
 def word_update():
@@ -33,6 +40,26 @@ def word_update():
     return pages
 
 
+def make_predef():
+    word = win32com.client.DispatchEx("Word.Application")
+    word.Visible = False
+    word.DisplayAlerts = 0
+    try:
+        doc = word.Documents.Open(str(FULL), ReadOnly=True)
+        for t in doc.TablesOfContents:
+            t.Range.Fields.Unlink()  # keep the full contents as plain text, never recomputed
+        start = next(p.Range.Start for p in doc.Paragraphs  # the heading itself, not its line in the contents
+                     if p.OutlineLevel == 1 and p.Range.Text.startswith(CUT_AT))
+        doc.Range(start, doc.Content.End).Delete()
+        pages = doc.ComputeStatistics(2)
+        doc.SaveAs2(str(DOCX), 16)  # wdFormatDocumentDefault
+        doc.ExportAsFixedFormat(str(PDF), 17)
+        doc.Close(False)
+    finally:
+        word.Quit()
+    return pages
+
+
 def render_png():
     import fitz
     out = HERE / "pages"
@@ -46,7 +73,7 @@ def render_png():
 
 
 if __name__ == "__main__":
-    print("pages:", word_update())
+    print("pages:", make_predef() if PREDEF else word_update())
     if "--png" in sys.argv:
         print("png:", render_png(), "->", HERE / "pages")
 
