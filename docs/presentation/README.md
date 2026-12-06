@@ -9,7 +9,7 @@
 |---|---|
 | `slides.yaml` | **все тексты слайдов и текст выступления** (заметки докладчика), время каждого слайда, данные автора |
 | `build_pptx.py` | собирает `.pptx` из `slides.yaml`: расположение блоков, цвета, графики |
-| `render_preview.py` | делает PDF и картинки слайдов в `preview/` через LibreOffice — для проверки |
+| `render_preview.py` | делает PDF (в `документы/Презентация/`) и картинки слайдов в `preview/` через PowerPoint — для проверки |
 | `fonts/` | шрифт Inter (как на сайте), лицензия OFL — можно свободно ставить |
 
 Картинки берутся из `docs/screenshots/final/` и `docs/diagrams/`, цифры — из `docs/experiment.md` (§10, §11) и `docs/testing.md`. Графики — настоящие диаграммы PowerPoint: их можно открыть и поправить прямо в PowerPoint (правый щелчок → «Изменить данные»).
@@ -32,7 +32,7 @@ py -3.12 -m pip install python-pptx pyyaml qrcode pillow pymupdf
 ```powershell
 py -3.12 docs/presentation/build_pptx.py
 ```
-Сделать PDF и картинки для проверки (нужен LibreOffice: `winget install TheDocumentFoundation.LibreOffice`):
+Сделать PDF и картинки для проверки (нужен PowerPoint; закройте PDF, если он открыт):
 ```powershell
 py -3.12 docs/presentation/render_preview.py
 ```
