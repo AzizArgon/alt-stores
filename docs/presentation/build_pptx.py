@@ -1,4 +1,4 @@
-"""Build the ALT STORES defense deck: docs/presentation/ALT_STORES_defense.pptx.
+"""Build the ALT STORES defense deck: документы/Презентация/ALT_STORES_defense.pptx.
 
 Texts and speaker notes live in slides.yaml (edit them there); this file only places them.
 Run from the repository root:  py -3.12 docs/presentation/build_pptx.py

@@ -1,4 +1,4 @@
-"""Build the thesis (ALT_STORES_VKR.docx) from the Markdown sources in this folder.
+"""Build the thesis (документы/Реферат/ALT_STORES_VKR.docx) from the Markdown sources in this folder.
 
 Run: build.bat (or .venv\\Scripts\\python.exe build.py). Markup is described in README.md.
 """

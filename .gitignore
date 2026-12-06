@@ -28,3 +28,5 @@ docs/thesis/~$*
 
 # presentation: PowerPoint lock files
 docs/presentation/~$*
+# finished documents: Word / PowerPoint lock files while a file is open
+документы/**/~$*
